@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+
+*.user
+*.suo
+
+*.log
+
+publish/
+
+.idea/
+
+.DS_Store
+Thumbs.db
