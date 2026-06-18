@@ -24,6 +24,13 @@ namespace CoreShop.Infrastructure.Data
 
             // Ex: _dbContext.Set<Prodcut>().Where(P => P.Id == 2).Include(P => P.Brand).Include(P => P.Category);
 
+            // Sorting
+            if (spec.OrderBy is not null)
+                query = query.OrderBy(spec.OrderBy);
+
+            else if (spec.OrderByDesc is not null)
+                query = query.OrderByDescending(spec.OrderByDesc);
+
             return query;
         }
     }

@@ -14,19 +14,26 @@ namespace CoreShop.Domain.Specifications
 
         public List<Expression<Func<T, object>>> Includes { get; set; } = new List<Expression<Func<T, object>>>();
 
+        public Expression<Func<T, object>> OrderBy { get; private set; }
+
+        public Expression<Func<T, object>> OrderByDesc { get; private set; }
+
         public BaseSpecification()
         {
             // Criteria = null;
         }
 
-        public BaseSpecification(Expression<Func<T, bool>> criteria)
+        public BaseSpecification(Expression<Func<T, bool>> criteriaExpression)
         {
-            Criteria = criteria; // Ex: P => P.Id == 10
+            Criteria = criteriaExpression; // Ex: P => P.Id == 10
         }
 
         protected void AddInclude(Expression<Func<T, object>> includeExpression)
-        {
-            Includes.Add(includeExpression);
-        }
+            => Includes.Add(includeExpression);
+
+        protected void AddOrderBy(Expression<Func<T, object>> orderByExpression)
+            => OrderBy = orderByExpression;
+        protected void AddOrderByDesc(Expression<Func<T, object>> orderByDescExpression)
+            => OrderByDesc = orderByDescExpression;
     }
 }

@@ -24,13 +24,13 @@ namespace CoreShop.Infrastructure.Repositories
         {
             return await _dbcontext.Set<T>().FindAsync(id);
         }
-        public async Task<IReadOnlyList<T>> GetAllAsync()
+        public async Task<IEnumerable<T>> GetAllAsync()
         {
 
             return await _dbcontext.Set<T>().ToListAsync();
         }
 
-        public async Task<IReadOnlyList<T>> GetAllWithSpecAsync(ISpecifications<T> spec)
+        public async Task<IEnumerable<T>> GetAllWithSpecAsync(ISpecifications<T> spec)
         {
             return await ApplySpecification(spec).ToListAsync();
         }

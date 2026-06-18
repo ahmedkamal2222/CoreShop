@@ -21,12 +21,11 @@ namespace CoreShop.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductToReturnDto>>> GetAllProducts()
+        public async Task<ActionResult<IReadOnlyList<ProductToReturnDto>>> GetAllProducts([FromQuery]ProductSpecParams specParams)
         {
-            var spec = new ProductWithBrandAndCategory();
+            var spec = new ProductWithBrandAndCategory(specParams);
             var products = await _productRepo.GetAllWithSpecAsync(spec);
-            var result = _mapper.Map<IEnumerable<ProductToReturnDto>>(products);
-            return Ok(result);
+            return Ok(_mapper.Map<IReadOnlyList<ProductToReturnDto>>(products));
         }
 
         [HttpGet("{id}")]

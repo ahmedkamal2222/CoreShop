@@ -12,9 +12,9 @@ namespace CoreShop.Domain.Interfaces.Repositories
     {
         Task<T?> GetByIdAsync(int id);
 
-        Task<IReadOnlyList<T>> GetAllAsync();
+        Task<IEnumerable<T>> GetAllAsync();
 
         Task<T?> GetByIdWithSpecAsync(ISpecifications<T> spec);
-        Task<IReadOnlyList<T>> GetAllWithSpecAsync(ISpecifications<T> spec);
+        Task<IEnumerable<T>> GetAllWithSpecAsync(ISpecifications<T> spec);
     }
 }
