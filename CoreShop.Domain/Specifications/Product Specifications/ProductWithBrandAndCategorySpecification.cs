@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace CoreShop.Domain.Specifications.Product_Specifications
 {
-    public class ProductWithBrandAndCategory : BaseSpecification<Product>
+    public class ProductWithBrandAndCategorySpecification : BaseSpecification<Product>
     {
-        public ProductWithBrandAndCategory(ProductSpecParams specParams)
+        public ProductWithBrandAndCategorySpecification(ProductSpecParams specParams)
             :base(p => 
                 (!specParams.BrandId.HasValue || p.BrandId == specParams.BrandId) && 
                 (!specParams.CategoryId.HasValue || p.CategoryId == specParams.CategoryId) &&
@@ -19,16 +19,16 @@ namespace CoreShop.Domain.Specifications.Product_Specifications
             AddInclude(P=> P.Brand);
             AddInclude(P => P.Category);
 
-            if (!string.IsNullOrEmpty(specParams.Sort))
-            {
-                switch (specParams.Sort)
+            var sort = specParams.Sort?.ToLower();
+            
+                switch (sort)
                 {
                     case "priceAsc":
                         AddOrderBy(P=> P.Price);
                         break;
 
                     case "priceDesc":
-                        AddOrderByDesc(P=> P.Price);
+                        AddOrderByDescending(P=> P.Price);
                         break;
 
                     case "name":
@@ -38,10 +38,12 @@ namespace CoreShop.Domain.Specifications.Product_Specifications
                         AddOrderBy(p => p.Name);
                         break;
                 }
-            }
+            
+
+            ApplyPaging((specParams.PageIndex - 1) * specParams.PageSize, specParams.PageSize);
         }
 
-        public ProductWithBrandAndCategory(int id)
+        public ProductWithBrandAndCategorySpecification(int id)
             :base(p => p.Id == id)
         {
             AddInclude(P => P.Brand);

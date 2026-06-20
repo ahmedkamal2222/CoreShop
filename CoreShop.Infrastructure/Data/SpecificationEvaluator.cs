@@ -11,7 +11,7 @@ namespace CoreShop.Infrastructure.Data
 {
     internal static class SpecificationEvaluator<TEntity> where TEntity : BaseEntity
     {
-        public static IQueryable<TEntity> GetQuery(IQueryable<TEntity> inputQuery, ISpecifications<TEntity> spec)
+        public static IQueryable<TEntity> GetQuery(IQueryable<TEntity> inputQuery, ISpecification<TEntity> spec)
         {
             var query = inputQuery;              // Ex: _dbContext.Set<Prodcut>()
 
@@ -28,8 +28,16 @@ namespace CoreShop.Infrastructure.Data
             if (spec.OrderBy is not null)
                 query = query.OrderBy(spec.OrderBy);
 
-            else if (spec.OrderByDesc is not null)
-                query = query.OrderByDescending(spec.OrderByDesc);
+            else if (spec.OrderByDescending is not null)
+                query = query.OrderByDescending(spec.OrderByDescending);
+
+            // Paging
+            if (spec.IsPagingEnabled)
+            {
+                query = query
+                    .Skip(spec.Skip)
+                    .Take(spec.Take);
+            }
 
             return query;
         }

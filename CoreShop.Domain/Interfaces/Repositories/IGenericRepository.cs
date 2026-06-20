@@ -14,7 +14,8 @@ namespace CoreShop.Domain.Interfaces.Repositories
 
         Task<IEnumerable<T>> GetAllAsync();
 
-        Task<T?> GetByIdWithSpecAsync(ISpecifications<T> spec);
-        Task<IEnumerable<T>> GetAllWithSpecAsync(ISpecifications<T> spec);
+        Task<T?> GetByIdWithSpecAsync(ISpecification<T> spec);
+        Task<IEnumerable<T>> GetAllWithSpecAsync(ISpecification<T> spec);
+        Task<int> CountAsync(ISpecification<T> spec);
     }
 }

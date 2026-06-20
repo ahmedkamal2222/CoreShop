@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using CoreShop.API.DTOs;
 using CoreShop.API.Errors;
+using CoreShop.API.Helpers;
 using CoreShop.Domain.Entities;
 using CoreShop.Domain.Interfaces.Repositories;
 using CoreShop.Domain.Specifications.Product_Specifications;
@@ -21,11 +22,14 @@ namespace CoreShop.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductToReturnDto>>> GetAllProducts([FromQuery]ProductSpecParams specParams)
+        public async Task<ActionResult<Pagination<ProductToReturnDto>>> GetAllProducts([FromQuery]ProductSpecParams specParams)
         {
-            var spec = new ProductWithBrandAndCategory(specParams);
+            var spec = new ProductWithBrandAndCategorySpecification(specParams);
             var products = await _productRepo.GetAllWithSpecAsync(spec);
-            return Ok(_mapper.Map<IReadOnlyList<ProductToReturnDto>>(products));
+            var countSpec = new ProductWithFiltersForCountSpecification(specParams);
+            var totalItems = await _productRepo.CountAsync(countSpec);
+            var data = _mapper.Map<IReadOnlyList<ProductToReturnDto>>(products);
+            return Ok(new Pagination<ProductToReturnDto>(specParams.PageIndex, specParams.PageSize, totalItems, data));
         }
 
         [HttpGet("{id}")]
@@ -33,7 +37,7 @@ namespace CoreShop.API.Controllers
         [ProducesResponseType(typeof(ApiResponse), 404)]
         public async Task<ActionResult<ProductToReturnDto>> GetProductById(int id)
         {
-            var spec = new ProductWithBrandAndCategory(id);
+            var spec = new ProductWithBrandAndCategorySpecification(id);
             var product = await _productRepo.GetByIdWithSpecAsync(spec);
             if (product is null)
                 return NotFound(new ApiResponse(404));
