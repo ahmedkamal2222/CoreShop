@@ -1,6 +1,6 @@
-﻿using CoreShop.Domain.Entities;
+using CoreShop.Domain.Entities;
 
-namespace CoreShop.API.DTOs
+namespace CoreShop.Application.DTOs
 {
     public class ProductToReturnDto
     {

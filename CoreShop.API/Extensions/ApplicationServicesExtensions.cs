@@ -1,7 +1,10 @@
 ﻿using CoreShop.API.Errors;
 using CoreShop.API.Helpers;
+using CoreShop.Application.DTOs.Basket;
+using CoreShop.Application.Validators.Basket;
 using CoreShop.Domain.Interfaces.Repositories;
 using CoreShop.Infrastructure.Repositories;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CoreShop.API.Extensions
@@ -11,6 +14,10 @@ namespace CoreShop.API.Extensions
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            services.AddScoped<IBasketRepository, BasketRepository>();
+            services.AddScoped<IValidator<BasketItemDto>, BasketItemDtoValidator>();
+
+            services.AddScoped<IValidator<CustomerBasketDto>, CustomerBasketDtoValidator>();
 
             services.Configure<ApiBehaviorOptions>(options =>
             {

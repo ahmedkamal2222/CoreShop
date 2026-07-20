@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
-using CoreShop.API.DTOs;
+using CoreShop.Application.DTOs;
+using CoreShop.Application.DTOs.Basket;
 using CoreShop.Domain.Entities;
+using CoreShop.Domain.Entities.Basket;
 
 namespace CoreShop.API.Helpers
 {
@@ -12,6 +14,9 @@ namespace CoreShop.API.Helpers
                 .ForMember(d => d.Brand, o => o.MapFrom(s => s.Brand.Name))
                 .ForMember(d => d.Category, o => o.MapFrom(s => s.Category.Name))
                 .ForMember(d => d.PictureUrl, o => o.MapFrom<ProductPictureUrlResolver>());
+
+            CreateMap<BasketItem, BasketItemDto>().ReverseMap();
+            CreateMap<CustomerBasket, CustomerBasketDto>().ReverseMap();
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using CoreShop.API.DTOs;
+using CoreShop.Application.DTOs;
 using CoreShop.Domain.Entities;
 
 namespace CoreShop.API.Helpers
