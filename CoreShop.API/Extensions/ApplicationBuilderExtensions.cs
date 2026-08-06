@@ -25,6 +25,8 @@ namespace CoreShop.API.Extensions
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
+
             app.UseAuthorization();
 
             app.UseStaticFiles();
