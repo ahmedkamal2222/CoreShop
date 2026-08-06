@@ -1,7 +1,9 @@
 ﻿using CoreShop.API.Errors;
 using CoreShop.API.Helpers;
 using CoreShop.Application.DTOs.Basket;
+using CoreShop.Application.DTOs.Identity;
 using CoreShop.Application.Validators.Basket;
+using CoreShop.Application.Validators.Identity;
 using CoreShop.Domain.Interfaces.Repositories;
 using CoreShop.Infrastructure.Repositories;
 using FluentValidation;
@@ -18,6 +20,11 @@ namespace CoreShop.API.Extensions
             services.AddScoped<IValidator<BasketItemDto>, BasketItemDtoValidator>();
 
             services.AddScoped<IValidator<CustomerBasketDto>, CustomerBasketDtoValidator>();
+
+            services.AddScoped<IValidator<RegisterDto>, RegisterDtoValidator>();
+            services.AddScoped<IValidator<LoginDto>, LoginDtoValidator>();
+            services.AddScoped<IValidator<ForgotPasswordDto>, ForgotPasswordDtoValidator>();
+            services.AddScoped<IValidator<ResetPasswordDto>, ResetPasswordDtoValidator>();
 
             services.Configure<ApiBehaviorOptions>(options =>
             {

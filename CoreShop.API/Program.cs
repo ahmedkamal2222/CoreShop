@@ -3,10 +3,12 @@ using CoreShop.API.Errors;
 using CoreShop.API.Extensions;
 using CoreShop.API.Helpers;
 using CoreShop.API.Middleware;
+using CoreShop.Domain.Entities.Identity;
 using CoreShop.Domain.Interfaces.Repositories;
 using CoreShop.Infrastructure.Data;
 using CoreShop.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,7 +29,32 @@ namespace CoreShop.API
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen(options =>
+            {
+                options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+                    Description = "Enter your JWT access token."
+                });
+                options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+                {
+                    {
+                        new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+                        {
+                            Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                            {
+                                Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
+            });
 
             //builder.Services.AddScoped<IDbInitializer, DbInitializer>();
 
@@ -44,6 +71,7 @@ namespace CoreShop.API
                 return ConnectionMultiplexer.Connect(connectionString);
             });
             builder.Services.AddApplicationServices();
+            builder.Services.AddIdentityServices(builder.Configuration);
 
                 
 
@@ -64,7 +92,10 @@ namespace CoreShop.API
             try
             {
                 await _dbcontect.Database.MigrateAsync();
-                await AppContextSeed.SeedAsync(_dbcontect); 
+                await AppContextSeed.SeedAsync(_dbcontect);
+
+                var roleManager = service.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+                await IdentitySeed.SeedRolesAsync(roleManager);
             }
             catch (Exception ex)
             {
