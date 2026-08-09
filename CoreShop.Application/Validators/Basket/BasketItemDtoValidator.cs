@@ -15,6 +15,9 @@ namespace CoreShop.Application.Validators.Basket
             RuleFor(x => x.Id)
                 .GreaterThan(0);
 
+            RuleFor(x => x.ProductId)
+                .GreaterThan(0);
+
             RuleFor(x => x.ProductName)
                 .NotEmpty()
                 .MaximumLength(100);
